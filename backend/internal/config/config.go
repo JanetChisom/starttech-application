@@ -21,6 +21,7 @@ type Config struct {
 	CookieDomains      []string `mapstructure:"COOKIE_DOMAINS"`
 	SecureCookie       bool     `mapstructure:"SECURE_COOKIE"`
 	AllowedOrigins     []string `mapstructure:"ALLOWED_ORIGINS"`
+	
 }
 
 // LoadConfig reads configuration from file or environment variables.
@@ -38,6 +39,14 @@ func LoadConfig(path string) (config Config, err error) {
 	viper.SetDefault("COOKIE_DOMAINS", []string{"localhost"})
 	viper.SetDefault("SECURE_COOKIE", false)
 	viper.SetDefault("ALLOWED_ORIGINS", []string{"http://localhost:5173"})
+		viper.SetDefault("PORT", "8080")
+	viper.SetDefault("MONGO_URI", "")
+	viper.SetDefault("DB_NAME", "starttech")
+	viper.SetDefault("JWT_SECRET_KEY", "")
+	viper.SetDefault("REDIS_ADDR", "")
+	viper.SetDefault("REDIS_PASSWORD", "")
+	viper.SetDefault("ENABLE_CACHE", false)
+
 
 	err = viper.ReadInConfig()
 	if err != nil {
