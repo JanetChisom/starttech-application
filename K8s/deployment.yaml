@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+  labels:
+    app: backend-api
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: backend-api
+  template:
+    metadata:
+      labels:
+        app: backend-api
+    spec:
+      containers:
+        - name: backend-api
+          image: <YOUR-AWS-ACCOUNT-ID>.dkr.ecr.<us-east-1>about:sanitized
+          ports:
+            - containerPort: 8080
+          env:
+            - name: REDIS_HOST
+              value: "<YOUR-REDIS-ENDPOINT-FROM-TERRAFORM>:6379"
+            - name: MONGO_URI
+              value: "<YOUR-MONGODB-ATLAS-URI>"
+            - name: PORT
+              value: "8080"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
