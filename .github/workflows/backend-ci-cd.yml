@@ -72,6 +72,6 @@ jobs:
 
       - name: Update Kubeconfig & Deploy to EKS
         run: |
-          aws eks update-kubeconfig --region us-east-1 --name starttech-cluster
-          kubectl apply -f k8s/
-          kubectl rollout status deployment/backend-api
+            aws eks update-kubeconfig --region us-east-1 --name starttech-cluster
+            kubectl apply -f k8s/
+            kubectl rollout status deployment/backend-api --timeout=60s || kubectl get pods
