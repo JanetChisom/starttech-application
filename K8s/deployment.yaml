@@ -21,14 +21,14 @@ spec:
     spec:
       containers:
         - name: backend-api
-          image: <YOUR-AWS-ACCOUNT-ID>.dkr.ecr.<us-east-1>about:sanitized
+          image: 915639744855.dkr.ecr.us-east-1.about:sanitized
           ports:
             - containerPort: 8080
           env:
             - name: REDIS_HOST
-              value: "<YOUR-REDIS-ENDPOINT-FROM-TERRAFORM>:6379"
+              value: "starttech-redis.ae6tyn.0001.use1.cache.amazonaws.com"
             - name: MONGO_URI
-              value: "<YOUR-MONGODB-ATLAS-URI>"
+              value: "915639744855.dkr.ecr.us-east-1.amazonaws.com/starttech-backend-api"
             - name: PORT
               value: "8080"
           livenessProbe:
