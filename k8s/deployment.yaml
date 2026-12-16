@@ -60,3 +60,7 @@ spec:
               value: "true"
             - name: REDIS_ADDR
               value: "starttech-redis.ae6tyn.0001.use1.cache.amazonaws.com:6379"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: LOG_FORMAT
+              value: "json"
