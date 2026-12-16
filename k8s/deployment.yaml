@@ -24,6 +24,12 @@ spec:
           image: 915639744855.dkr.ecr.us-east-1.amazonaws.com/starttech-backend-api:latest
           ports:
             - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
           resources:
             requests:
               cpu: "50m"
@@ -50,3 +56,7 @@ spec:
               value: "true"
             - name: JWT_SECRET_KEY
               value: "change-me"
+            - name: ENABLE_CACHE
+              value: "true"
+            - name: REDIS_ADDR
+              value: "starttech-redis.ae6tyn.0001.use1.cache.amazonaws.com:6379"
